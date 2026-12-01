@@ -57,7 +57,7 @@ jobs:
       # Exit code 0 always so the step itself doesn't fail; the script below
       # applies the gate with proper allowlist awareness.
       - name: Run Trivy (JSON report)
-        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2 # v0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: stellarwork-frontend:scan-${{ github.sha }}
           format: json
@@ -84,7 +84,7 @@ jobs:
       # repository Security → Code scanning alerts view regardless of outcome.
       - name: Run Trivy (SARIF report)
         if: always()
-        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2 # v0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: stellarwork-frontend:scan-${{ github.sha }}
           format: sarif
